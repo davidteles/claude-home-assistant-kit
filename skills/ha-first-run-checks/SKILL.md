@@ -1,6 +1,6 @@
 ---
 name: ha-first-run-checks
-description: Use after adding or changing a Home Assistant feature that can only be confirmed in real life (alerts, presence, countdowns, appliance behaviour). Sets up a first-run feedback note so the user confirms it works, instead of a to-do list nobody reads.
+description: Use after adding or changing a Home Assistant feature that can only be confirmed in real life (alerts, presence, countdowns, appliance behavior). Sets up a first-run feedback note so the user confirms it works, instead of a to-do list nobody reads.
 ---
 
 # First-run feedback checks

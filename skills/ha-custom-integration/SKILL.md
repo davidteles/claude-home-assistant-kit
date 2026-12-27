@@ -16,7 +16,7 @@ A device works in Home Assistant but hides features (a vendor's private HomeKit 
 - A `DataUpdateCoordinator` that polls (~30 s) and updates state **optimistically** after writes.
 - Entities with `translation_key`; attach them to the existing device (Home Assistant gives each device one config entry, so move entities onto it rather than creating a twin).
 - A one-click config flow that finds the device; `ConfigEntryNotReady` while the base integration is still connecting.
-- **Learn the device's behaviour by testing**, then encode it (e.g. "switching the purifier off turns the unit off", so a mode select only switches the wanted job on).
+- **Learn the device's behavior by testing**, then encode it (e.g. "switching the purifier off turns the unit off", so a mode select only switches the wanted job on).
 
 ## Install and test
 
@@ -25,5 +25,5 @@ A device works in Home Assistant but hides features (a vendor's private HomeKit 
 
 ## Package for others
 
-- `manifest.json` with `version`, `documentation`, `issue_tracker`, `codeowners`; `hacs.json`; translations; CI with **hassfest** + HACS validation; a README with requirements, setup, entities, behaviour notes, limitations and troubleshooting.
+- `manifest.json` with `version`, `documentation`, `issue_tracker`, `codeowners`; `hacs.json`; translations; CI with **hassfest** + HACS validation; a README with requirements, setup, entities, behavior notes, limitations and troubleshooting.
 - No personal data in code, docs or screenshots.

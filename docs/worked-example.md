@@ -1,6 +1,6 @@
 # Worked example: from review to rollback
 
-A condensed, anonymised version of a real session. Names, entity IDs and times are made up; the steps are what happened. The margin notes say what stops each step: **[permission]** something the tools enforce, **[approval]** a person deciding, **[undo]** how to reverse it.
+A condensed, anonymized version of a real session. Names, entity IDs and times are made up; the steps are what happened. The margin notes say what stops each step: **[permission]** something the tools enforce, **[approval]** a person deciding, **[undo]** how to reverse it.
 
 ---
 
