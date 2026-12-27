@@ -22,7 +22,7 @@ A Home Assistant instance is a family's live home, so everything you change is f
 - **Category and labels:** always set them; create a category if none fits.
 - **Native triggers and conditions** over templates; templates belong in messages and variables.
 - **Test it for real.** Run it (or trigger its path), read the trace, and report what actually happened. Don't say "should work".
-- **New behaviour gets a first-run check** (see `ha-first-run-checks`) so the user confirms it in real life.
+- **New behavior gets a first-run check** (see `ha-first-run-checks`) so the user confirms it in real life.
 - **Back up before you change.** Save the old config (automation, script, dashboard, YAML file) to a dated rollback file first, and name it in the description or your report.
 
 ## Presence ("everyone left") automations
@@ -32,11 +32,24 @@ A Home Assistant instance is a family's live home, so everything you change is f
 - **One owner per job.** If Apple Home, Google Home or a vendor app also has an "everyone left" automation, two systems fight over the same lights, and the phone apps' presence can misfire. Pick one (usually Home Assistant, which has the guards above) and ask the user to switch the other off.
 - **Who did it?** When "everything turned off" and no automation ran, check the logbook context: HomeKit Bridge entries ("send command turn_off for …") mean the command came from Apple Home, not from Home Assistant.
 
+## Restarts and dropouts
+
+Home Assistant restarts, and devices drop out for a few seconds. Most "it didn't work that day" reports start there, so check every automation for both:
+
+- **Offline is not "off".** `unavailable` and `unknown` are states of their own, and a trigger `to: "on"` also fires when the device comes back. Add `not_from: [unknown, unavailable]` when coming back shouldn't count. Never show an offline sensor as "closed", "empty" or 0: say it's offline.
+- **A restart cancels everything that was waiting:** `delay`, `wait_for_trigger` and `for:` timers. Saving the automation does the same. If the end matters (switch something off, lock a page again, clear an alert), add a `homeassistant: start` trigger that looks at the real state and finishes the job.
+- **A missed moment stays missed.** `time` and `sun` triggers don't fire later if Home Assistant was off at that minute. `this.attributes.last_triggered` still holds the previous run, so a start trigger can tell that one was missed.
+- **`last_changed` starts again at every restart.** To know how long ago something happened, save the time in an `input_datetime`.
+- **A helper with an `initial` value goes back to it at every restart.** Leave `initial` out when a choice should stick.
+- **A dropout can repeat an alert.** `numeric_state` forgets that the value was already over the limit. A template trigger is the opposite: it doesn't fire if the template is already true when the automation loads.
+- **An action on an offline device does nothing, and says nothing.** If it matters, do it when the device is back, or tell someone.
+- **Test both:** start with the condition already true, and take the sensor offline for half a minute in the middle.
+
 ## Templates that bite
 
 - **`false` written as text in automation `variables` stays the string "false", which is truthy.** In variables, write `{{ false }}` / `{{ true }}` (or a full expression). In template *conditions* and *triggers*, text "false" is fine.
 - Read the state **when the run starts**, not when it was triggered, in `queued` automations: several sensors changing in the same second otherwise each act on old state (duplicate notifications, double cards).
-- Combining two readings from different devices (e.g. two energy clamps)? Check they are from the same moment (`last_reported` within a second or two) before doing maths with them.
+- Combining two readings from different devices (e.g. two energy clamps)? Check they are from the same moment (`last_reported` within a second or two) before doing math with them.
 
 ## Helpers and entities
 

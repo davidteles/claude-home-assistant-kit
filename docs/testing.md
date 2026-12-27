@@ -11,6 +11,9 @@ Say which one you mean. "Tested" without the kind is how a CI run or a sent noti
 Rules of thumb:
 
 - Write the scenario test first, especially for a bug report: reproduce it, then fix it.
+- Run each scenario across a restart and a short dropout too (see "Restarts and dropouts" in the `ha-house-rules` skill). That's where most faults hide.
+- Give the test clock a fixed start time. With the real time, a test fails now and then, for example when a run crosses midnight.
+- Run the tests on the oldest Home Assistant version you support and on the one the house uses.
 - **Default to an isolated test instance** (a throw-away Home Assistant that can't reach your devices or phones). Use a live simulation only when you can show it is isolated, and the owner said yes to that run.
 - A live simulation never actuates hardware and never sends a real notification. If it would, it is a physical first run: ask first.
 - A simulation proves only the branches it actually exercised. Say which ones; don't write "every branch" unless a test reached each.

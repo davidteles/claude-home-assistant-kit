@@ -31,4 +31,4 @@ When the user asks for it (or runs `/ha-triage-pdf`), collect every open idea, f
 
 - Keep each item self-contained. The user may read it days later.
 - Before asking for an OK (a release, a merge), check it hasn't already happened (`gh release list`, the PR state). A stale question wastes the user's attention.
-- Preview a page as an image (pypdfium2 with forms initialised) before sending, to check the fields are where you think.
+- Preview a page as an image (pypdfium2 with forms initialized) before sending, to check the fields are where you think.
