@@ -2,6 +2,17 @@
 
 All notable changes to this project. Versions follow [semantic versioning](https://semver.org/); each entry links to its full release notes on GitHub, which also say how each change was tested.
 
+## [0.3.2] — 2026-12-27
+
+House rules for restarts and dropouts ([#13](https://github.com/davidteles/claude-home-assistant-kit/pull/13)).
+
+- **House rules:** a new section, *Restarts and dropouts*: eight things to check in every automation, and how to handle each one. `/ha-review` now looks for them too.
+- **Testing guide:** run each scenario across a restart and a dropout, give the test clock a fixed start time, and test on the oldest supported version and the one the house uses.
+- **First-run checks blueprint:** it now has 7 scenario tests, on Home Assistant 2026.10.4 and 2026.12.3. No fault was found, so the blueprint itself is unchanged.
+- **Housekeeping:** SDLC rules and an AI-agent guide ([#10](https://github.com/davidteles/claude-home-assistant-kit/pull/10)), Dependabot for the GitHub Actions ([#11](https://github.com/davidteles/claude-home-assistant-kit/pull/11)), and checks on Python 3.14 ([#12](https://github.com/davidteles/claude-home-assistant-kit/pull/12)). US spelling in the docs and skills.
+
+_Upgrading:_ update the plugin in Claude Code. Nothing else to change.
+
 ## [0.3.1] — 2026-11-29
 
 Docs only.
@@ -32,6 +43,7 @@ First public release.
 - **Commands:** `/ha-review` (read-only, ranked health review), `/ha-checks`, `/ha-triage-pdf`.
 - **Blueprint:** first-run feedback checks (import button in the README).
 
+[0.3.2]: https://github.com/davidteles/claude-home-assistant-kit/releases/tag/v0.3.2
 [0.3.1]: https://github.com/davidteles/claude-home-assistant-kit/releases/tag/v0.3.1
 [0.3.0]: https://github.com/davidteles/claude-home-assistant-kit/releases/tag/v0.3.0
 [0.2.0]: https://github.com/davidteles/claude-home-assistant-kit/releases/tag/v0.2.0
